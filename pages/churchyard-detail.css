@@ -1,0 +1,35 @@
+body {
+      /* 1. Use a clean, modern system font stack */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      
+      /* 2. Soften pure black to dark charcoal for easier reading */
+      color: #1f2937;
+      background-color: #ffffff;
+      
+      /* 3. Add breathing room between lines */
+      line-height: 1.6;
+      
+      /* 4. Prevent lines from stretching too wide across the screen */
+      max-width: 65ch;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em; /* Tighter spacing looks sharper on large headings */
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Style inline highlights and emphasis */
+    mark {
+      background-color: #fef08a;
+      padding: 0.1em 0.3em;
+      border-radius: 4px;
+    }

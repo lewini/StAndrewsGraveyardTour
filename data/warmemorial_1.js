@@ -1,0 +1,1 @@
+var json_warmemorial_1 = {"type":"FeatureCollection","name":"warmemorial_1","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"TourNbr":"19"},"geometry":{"type":"Point","coordinates":[0.139340961167985,52.215552487581185]}}]}
