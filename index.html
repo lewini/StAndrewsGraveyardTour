@@ -24,8 +24,6 @@
     <body>
         <div id="map">
         </div>
-        <script src="js/map-help-background.js"></script>
-        <script src="js/details.js"></script>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
@@ -120,26 +118,13 @@
         var title = new L.Control({'position':'topright'});
         title.onAdd = function (map) {
             this._div = L.DomUtil.create('div', 'info');
-	    L.DomEvent.disableClickPropagation(this._div);
             this.update();
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp &nbsp <a href="#" id="background-link">Overview</a>';
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2>';
         };
         title.addTo(map);
-	document.addEventListener('click', function(e) {
-	    if (e.target && e.target.id === 'help-link') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup().setLatLng(map.getCenter()).setContent(helpPopupText).openOn(map);
-	    }
-	    if (e.target && e.target.id === 'background-link') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup().setLatLng(map.getCenter()).setContent(backgroundPopupText).openOn(map);
-	    }
-        });
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
@@ -246,16 +231,6 @@
         map.on("layerremove", function(){
             resetLabels([layer_tourheadstones_1]);
         });
-</script>
-	<script>
-
-  document.addEventListener('toggle', function (event) {
-      if (event.target.tagName === 'DETAILS' && event.target.open) {
-	  const bid = event.target.getAttribute("data_id");
-	  const dbody = document.getElementById("details-body")
-	  dbody.innerHTML = detailsJSON[bid]
-      }}, true); // 'true' is required because the toggle event does not bubble
-      </script>
-
+        </script>        
     </body>
 </html>
