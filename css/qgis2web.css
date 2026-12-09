@@ -126,6 +126,7 @@
 	    overflow-wrap: anywhere !important;
         }
         .leaflet-popup-content td img {
+            max-width: 40vw;
 	    margin: 0 auto;
 	    display: block;
 	    text-align: "center";
