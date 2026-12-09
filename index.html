@@ -24,6 +24,8 @@
     <body>
         <div id="map">
         </div>
+        <script src="js/map-help-background.js"></script>
+        <script src="js/details.js"></script>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
@@ -35,16 +37,11 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/warmemorial_1.js"></script>
-        <script src="data/villagecross_2.js"></script>
-        <script src="data/tourheadstones_3.js"></script>
-        <script src="data/tourlargeledger_4.js"></script>
-        <script src="data/tourledger_5.js"></script>
-        <script src="data/tourpath_6.js"></script>
+        <script src="data/tourheadstones_1.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[52.21498701835897,0.13561310076512675],[52.216029207249505,0.13784035359630759]]);
+        }).fitBounds([[52.215029563525306,0.13815834363655935],[52.216027338477694,0.14113906494919512]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -123,29 +120,42 @@
         var title = new L.Control({'position':'topright'});
         title.onAdd = function (map) {
             this._div = L.DomUtil.create('div', 'info');
+	    L.DomEvent.disableClickPropagation(this._div);
             this.update();
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2>';
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp &nbsp <a href="#" id="background-link">Overview</a>';
         };
         title.addTo(map);
+	document.addEventListener('click', function(e) {
+	    if (e.target && e.target.id === 'help-link') {
+	    e.preventDefault();
+	    e.stopPropagation();
+            L.popup().setLatLng(map.getCenter()).setContent(helpPopupText).openOn(map);
+	    }
+	    if (e.target && e.target.id === 'background-link') {
+	    e.preventDefault();
+	    e.stopPropagation();
+            L.popup().setLatLng(map.getCenter()).setContent(backgroundPopupText).openOn(map);
+	    }
+        });
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        map.createPane('pane_googleearthchestertonbw_modified_0');
-        map.getPane('pane_googleearthchestertonbw_modified_0').style.zIndex = 400;
-        var img_googleearthchestertonbw_modified_0 = 'data/googleearthchestertonbw_modified_0.png';
-        var img_bounds_googleearthchestertonbw_modified_0 = [[52.214609967191066,0.13837456757469913],[52.21593564624123,0.14048195620812745]];
-        var layer_googleearthchestertonbw_modified_0 = new L.imageOverlay(img_googleearthchestertonbw_modified_0,
-                                              img_bounds_googleearthchestertonbw_modified_0,
-                                              {pane: 'pane_googleearthchestertonbw_modified_0'});
-        bounds_group.addLayer(layer_googleearthchestertonbw_modified_0);
-        map.addLayer(layer_googleearthchestertonbw_modified_0);
-        function pop_warmemorial_1(feature, layer) {
+        map.createPane('pane_googleearthbw_0');
+        map.getPane('pane_googleearthbw_0').style.zIndex = 400;
+        var img_googleearthbw_0 = 'data/googleearthbw_0.png';
+        var img_bounds_googleearthbw_0 = [[52.21460991459027,0.13837456757469913],[52.21593564624121,0.1404817815809041]];
+        var layer_googleearthbw_0 = new L.imageOverlay(img_googleearthbw_0,
+                                              img_bounds_googleearthbw_0,
+                                              {pane: 'pane_googleearthbw_0'});
+        bounds_group.addLayer(layer_googleearthbw_0);
+        map.addLayer(layer_googleearthbw_0);
+        function pop_tourheadstones_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <th scope="row">TourNbr</th>\
@@ -153,134 +163,16 @@
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Title'] !== null ? autolinker.link(String(feature.properties['Title']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['image'] !== null ? '<img src="images/' + String(feature.properties['image']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Image Credit'] !== null ? autolinker.link(String(feature.properties['Image Credit']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['infolink'] !== null ? autolinker.link(String(feature.properties['infolink']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_warmemorial_1_0() {
-            return {
-                pane: 'pane_warmemorial_1',
-                radius: 10.0,
-                opacity: 1,
-                color: 'rgba(227,26,28,0.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(0,255,255,0.0)',
-                interactive: false,
-            }
-        }
-        map.createPane('pane_warmemorial_1');
-        map.getPane('pane_warmemorial_1').style.zIndex = 401;
-        map.getPane('pane_warmemorial_1').style['mix-blend-mode'] = 'normal';
-        var layer_warmemorial_1 = new L.geoJson(json_warmemorial_1, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_warmemorial_1',
-            layerName: 'layer_warmemorial_1',
-            pane: 'pane_warmemorial_1',
-            onEachFeature: pop_warmemorial_1,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.circleMarker(latlng, style_warmemorial_1_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_warmemorial_1);
-        map.addLayer(layer_warmemorial_1);
-        function pop_villagecross_2(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <th scope="row">TourNbr</th>\
-                        <td class="visible-with-data" id="TourNbr">' + (feature.properties['TourNbr'] !== null ? autolinker.link(String(feature.properties['TourNbr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_villagecross_2_0() {
-            return {
-                pane: 'pane_villagecross_2',
-                radius: 10.0,
-                opacity: 1,
-                color: 'rgba(245,245,245,0.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(0,255,255,0.0)',
-                interactive: false,
-            }
-        }
-        map.createPane('pane_villagecross_2');
-        map.getPane('pane_villagecross_2').style.zIndex = 402;
-        map.getPane('pane_villagecross_2').style['mix-blend-mode'] = 'normal';
-        var layer_villagecross_2 = new L.geoJson(json_villagecross_2, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_villagecross_2',
-            layerName: 'layer_villagecross_2',
-            pane: 'pane_villagecross_2',
-            onEachFeature: pop_villagecross_2,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.circleMarker(latlng, style_villagecross_2_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_villagecross_2);
-        map.addLayer(layer_villagecross_2);
-        function pop_tourheadstones_3(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <th scope="row">TourNbr</th>\
-                        <td class="visible-with-data" id="TourNbr">' + (feature.properties['TourNbr'] !== null ? autolinker.link(String(feature.properties['TourNbr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Title'] !== null ? autolinker.link(String(feature.properties['Title']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['image'] !== null ? '<img src="images/' + String(feature.properties['image']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">Image Credit</th>\
                         <td class="visible-with-data" id="ImageCredit">' + (feature.properties['ImageCredit'] !== null ? autolinker.link(String(feature.properties['ImageCredit']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['image'] !== null ? '<img src="images/' + String(feature.properties['image']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['infolink'] !== null ? autolinker.link(String(feature.properties['infolink']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="vignette" colspan="2"><strong>Bio</strong><br />' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['popup_details'] !== null ? autolinker.link(String(feature.properties['popup_details']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -293,243 +185,46 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_tourheadstones_3_0() {
+        function style_tourheadstones_1_0() {
             return {
-                pane: 'pane_tourheadstones_3',
+                pane: 'pane_tourheadstones_1',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/tourheadstones_3.svg',
+            iconUrl: 'markers/tourheadstones_1.svg',
             iconSize: [19.0, 19.0]
         }),
-                interactive: false,
-            }
-        }
-        map.createPane('pane_tourheadstones_3');
-        map.getPane('pane_tourheadstones_3').style.zIndex = 403;
-        map.getPane('pane_tourheadstones_3').style['mix-blend-mode'] = 'normal';
-        var layer_tourheadstones_3 = new L.geoJson(json_tourheadstones_3, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_tourheadstones_3',
-            layerName: 'layer_tourheadstones_3',
-            pane: 'pane_tourheadstones_3',
-            onEachFeature: pop_tourheadstones_3,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.marker(latlng, style_tourheadstones_3_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_tourheadstones_3);
-        map.addLayer(layer_tourheadstones_3);
-        function pop_tourlargeledger_4(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <th scope="row">TourNbr</th>\
-                        <td class="visible-with-data" id="TourNbr">' + (feature.properties['TourNbr'] !== null ? autolinker.link(String(feature.properties['TourNbr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Title'] !== null ? autolinker.link(String(feature.properties['Title']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['image'] !== null ? autolinker.link(String(feature.properties['image']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Image Credit'] !== null ? autolinker.link(String(feature.properties['Image Credit']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['infolink'] !== null ? autolinker.link(String(feature.properties['infolink']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_tourlargeledger_4_0() {
-            return {
-                pane: 'pane_tourlargeledger_4',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/tourlargeledger_4.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: false,
-            }
-        }
-        map.createPane('pane_tourlargeledger_4');
-        map.getPane('pane_tourlargeledger_4').style.zIndex = 404;
-        map.getPane('pane_tourlargeledger_4').style['mix-blend-mode'] = 'normal';
-        var layer_tourlargeledger_4 = new L.geoJson(json_tourlargeledger_4, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_tourlargeledger_4',
-            layerName: 'layer_tourlargeledger_4',
-            pane: 'pane_tourlargeledger_4',
-            onEachFeature: pop_tourlargeledger_4,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.marker(latlng, style_tourlargeledger_4_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_tourlargeledger_4);
-        map.addLayer(layer_tourlargeledger_4);
-        function pop_tourledger_5(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <th scope="row">TourNbr</th>\
-                        <td class="visible-with-data" id="TourNbr">' + (feature.properties['TourNbr'] !== null ? autolinker.link(String(feature.properties['TourNbr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Title'] !== null ? autolinker.link(String(feature.properties['Title']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['image'] !== null ? '<img src="images/' + String(feature.properties['image']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Image Credit'] !== null ? autolinker.link(String(feature.properties['Image Credit']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['infolink'] !== null ? autolinker.link(String(feature.properties['infolink']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_tourledger_5_0() {
-            return {
-                pane: 'pane_tourledger_5',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/tourledger_5.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: false,
-            }
-        }
-        map.createPane('pane_tourledger_5');
-        map.getPane('pane_tourledger_5').style.zIndex = 405;
-        map.getPane('pane_tourledger_5').style['mix-blend-mode'] = 'normal';
-        var layer_tourledger_5 = new L.geoJson(json_tourledger_5, {
-            attribution: '',
-            interactive: false,
-            dataVar: 'json_tourledger_5',
-            layerName: 'layer_tourledger_5',
-            pane: 'pane_tourledger_5',
-            onEachFeature: pop_tourledger_5,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.marker(latlng, style_tourledger_5_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_tourledger_5);
-        map.addLayer(layer_tourledger_5);
-        function pop_tourpath_6(feature, layer) {
-        }
-
-        function style_tourpath_6_0() {
-            return {
-                pane: 'pane_tourpath_6',
                 interactive: true,
             }
         }
-        map.createPane('pane_tourpath_6');
-        map.getPane('pane_tourpath_6').style.zIndex = 406;
-        map.getPane('pane_tourpath_6').style['mix-blend-mode'] = 'normal';
-        var layer_tourpath_6 = new L.geoJson(json_tourpath_6, {
+        map.createPane('pane_tourheadstones_1');
+        map.getPane('pane_tourheadstones_1').style.zIndex = 401;
+        map.getPane('pane_tourheadstones_1').style['mix-blend-mode'] = 'normal';
+        var layer_tourheadstones_1 = new L.geoJson(json_tourheadstones_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_tourpath_6',
-            layerName: 'layer_tourpath_6',
-            pane: 'pane_tourpath_6',
-            onEachFeature: pop_tourpath_6,
-            style: style_tourpath_6_0,
+            dataVar: 'json_tourheadstones_1',
+            layerName: 'layer_tourheadstones_1',
+            pane: 'pane_tourheadstones_1',
+            onEachFeature: pop_tourheadstones_1,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_tourheadstones_1_0(feature));
+            },
         });
-        bounds_group.addLayer(layer_tourpath_6);
-        map.addLayer(layer_tourpath_6);
+        bounds_group.addLayer(layer_tourheadstones_1);
+        map.addLayer(layer_tourheadstones_1);
         setBounds();
         var i = 0;
-        layer_warmemorial_1.eachLayer(function(layer) {
+        layer_tourheadstones_1.eachLayer(function(layer) {
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_warmemorial_1'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
-        var i = 0;
-        layer_villagecross_2.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_villagecross_2'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
-        var i = 0;
-        layer_tourheadstones_3.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourheadstones_3'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
-        var i = 0;
-        layer_tourlargeledger_4.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourlargeledger_4'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
-        var i = 0;
-        layer_tourledger_5.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourledger_5'});
+            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourheadstones_1'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -541,16 +236,26 @@
                 return this._bounds;
             }
         });
-        resetLabels([layer_warmemorial_1,layer_villagecross_2,layer_tourheadstones_3,layer_tourlargeledger_4,layer_tourledger_5]);
+        resetLabels([layer_tourheadstones_1]);
         map.on("zoomend", function(){
-            resetLabels([layer_warmemorial_1,layer_villagecross_2,layer_tourheadstones_3,layer_tourlargeledger_4,layer_tourledger_5]);
+            resetLabels([layer_tourheadstones_1]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_warmemorial_1,layer_villagecross_2,layer_tourheadstones_3,layer_tourlargeledger_4,layer_tourledger_5]);
+            resetLabels([layer_tourheadstones_1]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_warmemorial_1,layer_villagecross_2,layer_tourheadstones_3,layer_tourlargeledger_4,layer_tourledger_5]);
+            resetLabels([layer_tourheadstones_1]);
         });
-        </script>        
+</script>
+	<script>
+
+  document.addEventListener('toggle', function (event) {
+      if (event.target.tagName === 'DETAILS' && event.target.open) {
+	  const bid = event.target.getAttribute("data_id");
+	  const dbody = document.getElementById("details-body")
+	  dbody.innerHTML = detailsJSON[bid]
+      }}, true); // 'true' is required because the toggle event does not bubble
+      </script>
+
     </body>
 </html>
