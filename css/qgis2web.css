@@ -126,9 +126,6 @@
 	    overflow-wrap: anywhere !important;
         }
         .leaflet-popup-content td img {
-	    padding-left: 50px;
-	    padding-right: 50px;
-	    box-sizing: border-box;
 	    margin: 0 auto;
 	    display: block;
 	    text-align: "center";
