@@ -118,15 +118,12 @@
         .leaflet-popup-content th {
             text-align: left;
             vertical-align: top;
-            min-width: 100px;
+            min-width: 75px;
         }
         .leaflet-popup-content td {
-            min-width: 250px;
+            min-width: 75px;
         }
         .leaflet-popup-content td img {
-	    margin: 0 auto;
-	    display: block;
-	    text-align: "center";
             max-height: 60vh;
             max-width: 60vw;
         }
@@ -275,4 +272,14 @@
         .leaflet-marker-icon{
             white-space: nowrap;
         }
-        
+        .scrollable-help .leaflet-popup-content {
+	    max-height: 300px;
+	    overflow-y: auto;
+	    padding-right: 10px; /* Prevents scrollbar from overlapping text */
+	    background-color: #f0f4f8;
+	    color: #1f2937;
+	    padding: 16px 20px;
+	    margin: 20px 0;
+	    border-radius: 4px;
+	    line-height: 1.5;
+	}

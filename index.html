@@ -24,7 +24,7 @@
     <body>
         <div id="map">
         </div>
-        <script src="js/map-help-background.js"></script>
+        <script src="js/help.js"></script>
         <script src="js/details.js"></script>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
@@ -136,12 +136,12 @@
 	    if (e.target && e.target.id === 'help-link') {
 	    e.preventDefault();
 	    e.stopPropagation();
-            L.popup().setLatLng(map.getCenter()).setContent(helpPopupText).openOn(map);
+            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['help']).openOn(map);
 	    }
 	    if (e.target && e.target.id === 'background-link') {
 	    e.preventDefault();
 	    e.stopPropagation();
-            L.popup().setLatLng(map.getCenter()).setContent(backgroundPopupText).openOn(map);
+            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['overview']).openOn(map);
 	    }
         });
         var zoomControl = L.control.zoom({
