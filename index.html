@@ -129,7 +129,7 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp &nbsp <a href="#" id="background-link">Overview</a>';
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp &nbsp <a href="#" id="background-link">Overview</a> &nbsp &nbsp &nbsp &nbsp <a href="#" id="credits">Credits</a>';
         };
         title.addTo(map);
 	document.addEventListener('click', function(e) {
@@ -142,6 +142,11 @@
 	    e.preventDefault();
 	    e.stopPropagation();
             L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['overview']).openOn(map);
+	    }
+	    if (e.target && e.target.id === 'credits') {
+	    e.preventDefault();
+	    e.stopPropagation();
+            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['credits']).openOn(map);
 	    }
         });
         var zoomControl = L.control.zoom({
@@ -303,7 +308,7 @@
                         <td colspan="2">' + (feature.properties['infolink'] !== null ? autolinker.link(String(feature.properties['infolink']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['popup-details'] !== null ? autolinker.link(String(feature.properties['popup-details']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['popup_details'] !== null ? autolinker.link(String(feature.properties['popup_details']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -365,7 +370,7 @@
                         <td class="visible-with-data" id="vignette" colspan="2"><strong>Bio</strong><br />' + (feature.properties['vignette'] !== null ? autolinker.link(String(feature.properties['vignette']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['popup-details'] !== null ? autolinker.link(String(feature.properties['popup-details']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['popup_details'] !== null ? autolinker.link(String(feature.properties['popup_details']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
