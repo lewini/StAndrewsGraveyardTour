@@ -274,12 +274,21 @@
         }
         .scrollable-help .leaflet-popup-content {
 	    max-height: 300px;
-	    overflow-y: auto;
-	    padding-right: 10px; /* Prevents scrollbar from overlapping text */
 	    background-color: #f0f4f8;
 	    color: #1f2937;
-	    padding: 16px 20px;
-	    margin: 20px 0;
-	    border-radius: 4px;
-	    line-height: 1.5;
+	    overflow-y: auto;
+	    padding: 8px 14px; /* Prevents scrollbar from overlapping text */
 	}
+	div.callout h2 {
+	    margin-top:0px;
+	}
+
+    div.callout p {
+	margin-top: 0px;
+	margin-bottom: 5px;
+    }
+    div.callout  ul{
+	margin-top: 3px;
+	margin-bottom: 3ox;
+    }
+
