@@ -155,7 +155,7 @@
 	    if (e.target && e.target.id === 'feedback') {
 	    e.preventDefault();
 	    e.stopPropagation();
-            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['feedback']).openOn(map);
+            L.popup({className: 'feedback'}).setLatLng(map.getCenter()).setContent(helpJSON['feedback']).openOn(map);
 	    }
         });
         var zoomControl = L.control.zoom({

@@ -273,11 +273,25 @@
             white-space: nowrap;
         }
         .scrollable-help .leaflet-popup-content {
-	    max-height: 600px;
+	    max-height: 450px;
 	    background-color: #f0f4f8;
 	    color: #1f2937;
 	    overflow-y: auto;
 	    padding: 8px 14px; /* Prevents scrollbar from overlapping text */
+	}
+	.feedback .leaflet-popup-content {
+	    height: 600px;
+	    width: 300px;
+	    background-color: #f0f4f8;
+	    color: #1f2937;
+	    overflow: hidden;
+	    padding: 8px 14px; /* Prevents scrollbar from overlapping text */
+	}
+	.feedback .form-wrapper, .feedback .form-wrapper iframe {
+	    width: 100%;
+	    height: 100%;
+	    display: block;
+	    border: none;
 	}
 	div.callout h2 {
 	    margin-top:0px;
