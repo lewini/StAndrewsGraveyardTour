@@ -134,7 +134,8 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp <a href="#" id="background-link">Introduction</a> &nbsp &nbsp <a href="#" id="credits">Thanks</a> &nbsp &nbsp <a href="#tally-open=1WKxgL&tally-width=250&tally-hide-title=1&tally-emoji-text=✏️&tally-emoji-animation=head-shake&tally-auto-close=0">Click me</a>;'        };
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>&nbsp &nbsp<a href="#" id="background-link">Introduction</a>&nbsp &nbsp<a href="#" id="credits">Thanks</a>&nbsp &nbsp<a href="#tally-open=1WKxgL&tally-width=250&tally-hide-title=1&tally-emoji-text=✏️&tally-emoji-animation=head-shake&tally-auto-close=0">Feedback</a>';
+        };
         title.addTo(map);
 	document.addEventListener('click', function(e) {
 	    if (e.target && e.target.id === 'help-link') {
@@ -151,11 +152,6 @@
 	    e.preventDefault();
 	    e.stopPropagation();
             L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['credits']).openOn(map);
-	    }
-	    if (e.target && e.target.id === 'feedback') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup({className: 'feedback'}).setLatLng(map.getCenter()).setContent(helpJSON['feedback']).openOn(map);
 	    }
         });
         var zoomControl = L.control.zoom({
