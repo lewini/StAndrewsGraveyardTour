@@ -134,8 +134,7 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp <a href="#" id="background-link">Introduction</a> &nbsp &nbsp <a href="#" id="credits">Thanks</a> &nbsp &nbsp <a href="#tally-open=1WKxgL&tally-width=300&tally-emoji-text=✏️&tally-emoji-animation=none&tally-auto-close=0">Feedback</a>';
-        };
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>, &nbsp &nbsp <a href="#" id="background-link">Introduction</a> &nbsp &nbsp <a href="#" id="credits">Thanks</a> &nbsp &nbsp <a href="#tally-open=1WKxgL&tally-width=250&tally-hide-title=1&tally-emoji-text=✏️&tally-emoji-animation=head-shake&tally-auto-close=0">Click me</a>;'        };
         title.addTo(map);
 	document.addEventListener('click', function(e) {
 	    if (e.target && e.target.id === 'help-link') {
