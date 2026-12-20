@@ -272,20 +272,10 @@
         .leaflet-marker-icon{
             white-space: nowrap;
         }
-        .scrollable-help .leaflet-popup-content {
-	    max-height: 300px;
-	    max-width: 200px;
-	    overflow-y: auto;
-	    background-color: #f0f4f8;
-	    color: #1f2937;
-	    padding: 8px 14px; /* Prevents scrollbar from overlapping text */
-	}
-	.scrollable-help .leaflet-popup-content ul {
-	    padding-left: 5px
-	}
-	div.callout h2 {
-	    margin-top:0px;
-	}
+
+    div.callout h2 {
+	margin-top:0px;
+    }
 
     div.callout p {
 	margin-top: 0px;
@@ -293,6 +283,62 @@
     }
     div.callout  ul{
 	margin-top: 3px;
-	margin-bottom: 3ox;
+	margin-bottom: 3px;
     }
+
+/* Full-screen backdrop constrained to the actual visible viewport */
+#info-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    background: transparent;
+    z-index: 999999;
+    align-items: center;
+    justify-content: center;
+}
+
+/* White modal card constrained inside the backdrop's 16px safe margin */
+#info-modal-content {
+    background: #EEF5FA;
+    color: #162A3A;
+    border: 1px solid #BDD4E7;
+    box-sizing: border-box;
+    padding: 20px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 450px;
+    max-height: 80%;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    font-family: sans-serif;
+    position: relative;
+}
+
+/* Close button */
+#info-modal-close {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #555555;
+    padding: 0 0 8px 12px;
+}
+
+#info-modal-close:hover {
+    color: #000000;
+}
+
+/* Prevent images or tables inside the modal text from overflowing horizontally */
+#info-modal-text img,
+#info-modal-text table {
+    max-width: 100%;
+    height: auto;
+}
+
 

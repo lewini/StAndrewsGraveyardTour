@@ -29,6 +29,12 @@
     <body>
         <div id="map">
         </div>
+	<div id="info-modal" style="display:none;">
+	  <div id="info-modal-content">
+            <button id="info-modal-close">&times;</button>
+            <div id="info-modal-text"></div>
+	  </div>
+	</div>
         <script src="js/help.js"></script>
         <script src="js/details.js"></script>
         <script src="js/qgis2web_expressions.js"></script>
@@ -134,26 +140,10 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>&nbsp &nbsp<a href="#" id="background-link">Introduction</a>&nbsp &nbsp<a href="#" id="credits">Thanks</a>&nbsp &nbsp<a href="#tally-open=1WKxgL&tally-width=250&tally-hide-title=1&tally-emoji-text=✏️&tally-emoji-animation=head-shake&tally-auto-close=0">Feedback</a>';
+            this._div.innerHTML = '<h2>Guided Tour of <br> Chesterton  Churchyard</h2><a href="#" id="help-link">Help</a>&nbsp &nbsp<a href="#" id="background-link">Introduction</a>&nbsp &nbsp<a href="#" id="credits-link">Thanks</a>&nbsp &nbsp<a href="#tally-open=1WKxgL&tally-width=250&tally-hide-title=1&tally-emoji-text=✏️&tally-emoji-animation=head-shake&tally-auto-close=0">Feedback</a>';
         };
         title.addTo(map);
-	document.addEventListener('click', function(e) {
-	    if (e.target && e.target.id === 'help-link') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['help']).openOn(map);
-	    }
-	    if (e.target && e.target.id === 'background-link') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['overview']).openOn(map);
-	    }
-	    if (e.target && e.target.id === 'credits') {
-	    e.preventDefault();
-	    e.stopPropagation();
-            L.popup({className: 'scrollable-help'}).setLatLng(map.getCenter()).setContent(helpJSON['credits']).openOn(map);
-	    }
-        });
+
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
@@ -530,6 +520,32 @@
         });
         </script>        
 	<script>
+	  document.addEventListener('click', function(event) {
+	      const modal = document.getElementById('info-modal');
+	      const modalText = document.getElementById('info-modal-text');
+	      const closeBtn = document.getElementById('info-modal-close');
+	      if (event.target && event.target.id === 'help-link') {
+		  event.preventDefault();
+		  event.stopPropagation();
+		  modalText.innerHTML = helpJSON['help'];
+		  modal.style.display = 'flex';
+	      }
+	      if (event.target && event.target.id === 'background-link') {
+		  event.preventDefault();
+		  event.stopPropagation();
+		  modalText.innerHTML = helpJSON['overview'];
+		  modal.style.display = 'flex';
+	      }
+	      if (event.target && event.target.id === 'credits-link') {
+		  event.preventDefault();
+		  event.stopPropagation();
+		  modalText.innerHTML = helpJSON['credits'];
+		  modal.style.display = 'flex';
+	      }
+	      if (event.target && (event.target.id === 'info-modal-close' || event.target.id === 'info-modal')) {
+		  modal.style.display = 'none';
+	      }
+	  });
       document.addEventListener('toggle', function (event) {
       if (event.target.tagName === 'DETAILS' && event.target.open) {
 	  const bid = event.target.getAttribute("data_id");
