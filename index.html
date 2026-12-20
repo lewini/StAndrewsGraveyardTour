@@ -16,19 +16,12 @@
 	<meta name="theme-color" content="#000000">
 	<link rel="apple-touch-icon" href="./icon-192.png">
         <style>
-          html, body {
-	    position: fixed;
-	    overflow: hidden;  
+        html, body, #map {
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             padding: 0;
             margin: 0;
-	    overallscroll-behaviour: none;
-          }
-	  #map {
-	      width: 100%;
-	      height: 100%:
-	  }
+        }
         </style>
 	<script async src="https://tally.so/widgets/embed.js"></script>
         <title>Guided Tour of <br> Chesterton  Churchyard</title>
@@ -56,8 +49,8 @@
         <script src="data/tourpath_5.js"></script>
         <script>
         var map = L.map('map', {
-            zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[52.21524558488283,0.13879340335674523],[52.21566368973507,0.13996479568924722]]);
+            zoomControl:false, maxZoom:21, minZoom:18
+        })
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -166,6 +159,9 @@
         }).addTo(map);
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
+            if (bounds_group.getLayers().length) {
+                map.fitBounds(bounds_group.getBounds());
+            }
         }
         map.createPane('pane_googleearthbwlabelled_0');
         map.getPane('pane_googleearthbwlabelled_0').style.zIndex = 400;
@@ -425,6 +421,16 @@
         bounds_group.addLayer(layer_warmemorial_4);
         map.addLayer(layer_warmemorial_4);
         function pop_tourpath_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
         }
 
         function style_tourpath_5_0() {
@@ -437,7 +443,7 @@
                 lineJoin: 'round',
                 weight: 3.0,
                 fillOpacity: 0,
-                interactive: true,
+                interactive: false,
             }
         }
         map.createPane('pane_tourpath_5');
@@ -445,7 +451,7 @@
         map.getPane('pane_tourpath_5').style['mix-blend-mode'] = 'normal';
         var layer_tourpath_5 = new L.geoJson(json_tourpath_5, {
             attribution: '',
-            interactive: true,
+            interactive: false,
             dataVar: 'json_tourpath_5',
             layerName: 'layer_tourpath_5',
             pane: 'pane_tourpath_5',
@@ -461,7 +467,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_villagecross_1'});
+            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #f6ed38; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_villagecross_1'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -474,7 +480,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourheadstones_2'});
+            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #f6ed38; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourheadstones_2'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -487,7 +493,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourledger_3'});
+            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #f6ed38; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_tourledger_3'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -500,7 +506,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #00ffff; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_warmemorial_4'});
+            layer.bindTooltip((layer.feature.properties['TourNbr'] !== null?String('<div style="color: #f6ed38; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['TourNbr']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_warmemorial_4'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
