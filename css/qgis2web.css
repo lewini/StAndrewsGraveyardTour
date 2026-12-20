@@ -106,6 +106,8 @@
         .leaflet-popup-content{
             max-height: 70vh;
             max-width: 70vw;
+	    overflow-y: auto;
+	    padding-right: 10px;
         }
         .leaflet-popup-content.media{
             width: auto!important;
