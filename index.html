@@ -11,10 +11,6 @@
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
-	<!-- PWA Manifest & Theme -->
-	<link rel="manifest" href="./manifest.json">
-	<meta name="theme-color" content="#000000">
-	<link rel="apple-touch-icon" href="./icon-192.png">
         <style>
         html, body, #map {
             width: 100%;
@@ -552,14 +548,6 @@
 	  const dbody = document.getElementById("details-body")
 	  dbody.innerHTML = detailsJSON[bid]
       }}, true); // 'true' is required because the toggle event does not bubble
-	</script>
-	<script>
-	  if ('serviceWorker' in navigator) {
-	      window.addEventListener('load', () => {
-		  navigator.serviceWorker.register('./sw.js')
-		      .catch((err) => console.error('SW registration failed:', err));
-	      });
-	  }
 	</script>
     </body>
 </html>
